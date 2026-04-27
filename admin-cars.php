@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Адмінська панель — Porsche</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="admin-wrap">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <a href="index.php" class="logo">PORSCHE</a>
+          <small>Адмінська панель</small>
+        </div>
+        <ul class="admin-nav">
+          <li><a href="admin-cars.php" class="active">Список автомобілів</a></li>
+          <li><a href="admin-add-car.php">Додати автомобіль</a></li>
+          <li><a href="index.php">← Повернутися до сайту</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main -->
+      <main class="admin-main">
+        <header class="admin-header">
+          <div>
+            <h1>Список автомобілів</h1>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <a href="index.php" class="btn btn-outline">Повернутися до сайту</a>
+          </div>
+        </header>
+
+        <!-- Cars table -->
+        <section class="admin-card" id="inventory">
+          <div class="admin-card-header">
+            <h2>Всі автомобілі</h2>
+            <input
+              type="search"
+              placeholder="Пошук..."
+              style="padding: 8px 12px; border: 1px solid var(--color-border); font-size: 13px; outline: none; min-width: 220px"
+            />
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Назва</th>
+                <th>Модель</th>
+                <th>Кузов</th>
+                <th>Колір</th>
+                <th>Ціна</th>
+                <th>Статус</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+                $cars = json_decode(file_get_contents("carsCatalogue.json"), true);
+                foreach ($cars as $car) {
+                  echo '
+                    <tr>
+                      <td>
+                        <div class="car-thumb" style="background-image: url(\'' . $car["image"] . '\')"></div>
+                      </td>
+                      <td><strong>' . $car["name"] . '</strong></td>
+                      <td>' . $car["model"] . '</td>
+                      <td>' . $car["type"] . '</td>
+                      <td>' . implode(', ', $car["colors"]) . '</td>
+                      <td>' . number_format($car["price"]) . ' грн</td>
+                      <td><span class="tag tag-published">Опубліковано</span></td>
+                      <td>
+                        <div class="row-actions">
+                          <a href="#">Редагувати</a>
+                          <a href="#" class="delete">Видалити</a>
+                        </div>
+                      </td>
+                    </tr>
+                  ';
+                }
+              ?>
+              
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

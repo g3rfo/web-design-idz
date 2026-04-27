@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "image": "https://porsche.ua/storage/local/cms-blocks/promo-block/image/911_carrera-1.jpg",
+    "pretitle": "Новий 911 Carrera GTS",
+    "title": "Вічний. Неприборканий.",
+    "description": "Шість десятиліть удосконалень, об'єднаних в один символ. 911, який ви завжди знали — тепер більш різкий, швидший та електрифікованіший.",
+    "action": "Відкрийте для себе 911"
+  },
+  {
+    "id": 2,
+    "image": "https://a.storyblok.com/f/322327/2616x1472/32eb515232/cm22n3jox0001-718-cayman-gt4-rs-side.jpg/m/2616x1471/smart/filters:format(avif)?dpl=dpl_2mAvu1b7HZYdUhRdGns8rNT4WaW7",
+    "pretitle": "718 Cayman GT4 RS",
+    "title": "Чистий. Середньомоторний. Гучний.",
+    "description": "4,0-літровий опозитний шестициліндровий двигун, що розганяється до 9000 об/хв. Справжнє водіння у його найчистішій формі.",
+    "action": "Зустрічайте 718 Cayman GT4 RS"
+  },
+  {
+    "id": 3,
+    "image": "https://porsche.ua/storage/local/cms-blocks/promo-block/image/further-together-2.jpg",
+    "pretitle": "Cayenne Coupé",
+    "title": "Вишуканий, потужний.",
+    "description": "Визначення позашляховика. Інстинкти спортивного автомобіля. Створений, щоб перевершити очікування на будь-якій поверхні.",
+    "action": "Відкрийте для себе Cayenne"
+  },
+  {
+    "id": 4,
+    "image": "https://porsche.ua/storage/local/banners/imageTPFieldsOfBlockDesktopWebp/front.webp",
+    "pretitle": "Taycan Turbo S",
+    "title": "Електрична душа.",
+    "description": "Тиша електрики. Жодних компромісів. Запас ходу до 590 км та розгін від 0 до 100 км/год за 2,4 секунди.",
+    "action": "Дослідити Taycan"
+  }
+]

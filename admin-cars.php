@@ -57,7 +57,7 @@
             </thead>
             <tbody>
               <?php
-                $cars = json_decode(file_get_contents("carsCatalogue.json"), true);
+                $cars = json_decode(file_get_contents("mock/carsCatalogue.json"), true);
                 foreach ($cars as $car) {
                   echo '
                     <tr>
@@ -80,7 +80,6 @@
                   ';
                 }
               ?>
-              
             </tbody>
           </table>
         </section>

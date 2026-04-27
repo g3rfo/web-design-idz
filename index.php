@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Porsche</title>
     <link rel="stylesheet" href="styles.css" />
-    <script src="carousel.js" defer></script>
+    <script src="services/carousel.js" defer></script>
   </head>
   <body>
     <!-- Header -->
@@ -21,8 +21,8 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a href="auth.php">Вхід</a>
-          <a href="auth.php#register" class="btn btn-accent">Реєстрація</a>
+          <a href="auth.php" onclick="showLogin()">Вхід</a>
+          <a href="auth.php" onclick="showRegister()" class="btn btn-accent">Реєстрація</a>
         </div>
       </div>
     </header>
@@ -32,7 +32,7 @@
       <div class="carousel-track">
         <div class="carousel-slides">
           <?php
-            $slidesData = json_decode(file_get_contents("carsCarousel.json"), true);
+            $slidesData = json_decode(file_get_contents("mock/carsCarousel.json"), true);
             foreach ($slidesData as $slide) {
               echo '
                 <article
@@ -168,5 +168,7 @@
         </div>
       </div>
     </footer>
+
+    <script src="services/userForms.js"></script>
   </body>
 </html>

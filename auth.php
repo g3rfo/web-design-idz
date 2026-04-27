@@ -20,8 +20,8 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <a href="auth.php">Вхід</a>
-          <a href="auth.php#register" class="btn btn-accent">Реєстрація</a>
+          <a onclick="showLogin()">Вхід</a>
+          <a onclick="showRegister()" class="btn btn-accent">Реєстрація</a>
         </div>
       </div>
     </header>
@@ -46,8 +46,8 @@
           <span id="register"></span>
 
           <div class="auth-tabs">
-            <a href="#login" class="auth-tab tab-login">Вхід</a>
-            <a href="#register" class="auth-tab tab-register">Реєстрація</a>
+            <a class="auth-tab tab-login" onclick="showLogin()">Вхід</a>
+            <a class="auth-tab tab-register" onclick="showRegister()">Реєстрація</a>
           </div>
 
           <div class="auth-form">
@@ -60,12 +60,14 @@
 
               <div class="field">
                 <label for="login-email">Пошта</label>
-                <input type="email" id="login-email" placeholder="you@example.com" required />
+                <input type="email" id="login-email" placeholder="you@example.com" />
+                <p class="field-error" id="login-email-error" hidden></p>
               </div>
 
               <div class="field">
                 <label for="login-password">Пароль</label>
-                <input type="password" id="login-password" placeholder="" required />
+                <input type="password" id="login-password" placeholder="Введіть пароль" />
+                <p class="field-error" id="login-password-error" hidden></p>
               </div>
 
               <div class="auth-meta">
@@ -86,7 +88,7 @@
             </form>
 
             <!-- Register -->
-            <form id="form-register">
+            <form id="form-register" hidden>
               <h1>Створіть обліковий запис</h1>
               <p class="auth-description">
                 Отримуйте персоналізовані пропозиції, зберігайте конфігурації та бронюйте тест-драйви.
@@ -94,18 +96,21 @@
 
               <div class="field-row">
                 <div class="field">
-                  <label for="reg-first">Ім'я</label>
-                  <input type="text" id="reg-first" placeholder="Ім'я" required />
+                  <label for="reg-first-name">Ім'я</label>
+                  <input type="text" id="reg-first-name" placeholder="Ім'я" />
+                  <p class="field-error" id="reg-first-name-error" hidden></p>
                 </div>
                 <div class="field">
-                  <label for="reg-last">Прізвище</label>
-                  <input type="text" id="reg-last" placeholder="Прізвище" required />
+                  <label for="reg-last-name">Прізвище</label>
+                  <input type="text" id="reg-last-name" placeholder="Прізвище" />
+                  <p class="field-error" id="reg-last-name-error" hidden></p>
                 </div>
               </div>
 
               <div class="field">
                 <label for="reg-email">Пошта</label>
-                <input type="email" id="reg-email" placeholder="you@example.com" required />
+                <input type="email" id="reg-email" placeholder="you@example.com" />
+                <p class="field-error" id="reg-email-error" hidden></p>
               </div>
 
               <div class="field">
@@ -113,28 +118,27 @@
                 <input
                   type="password"
                   id="reg-password"
-                  placeholder=""
-                  required
-                  minlength="8"
+                  placeholder="Введіть пароль"
                 />
+                <p class="field-error" id="reg-password-error" hidden></p>
               </div>
 
               <div class="field">
-                <label for="reg-confirm">Підтвердіть пароль</label>
+                <label for="reg-password-confirm">Підтвердіть пароль</label>
                 <input
                   type="password"
-                  id="reg-confirm"
-                  placeholder=""
-                  required
-                  minlength="8"
+                  id="reg-password-confirm"
+                  placeholder="Підтвердіть пароль"
                 />
+                <p class="field-error" id="reg-password-confirm-error" hidden></p>
               </div>
 
               <div class="auth-meta">
                 <label class="checkbox-row">
-                  <input type="checkbox" required />
+                  <input type="checkbox" id="reg-policy" />
                   Я погоджуюсь з <a href="#">Умовами</a> та <a href="#">Політикою конфіденційності</a>
                 </label>
+                <p class="field-error" id="reg-policy-error" hidden></p>
               </div>
 
               <button type="submit" class="btn btn-accent btn-full">Створити обліковий запис</button>
@@ -150,5 +154,8 @@
         </div>
       </div>
     </section>
+
+    <script src="services/userForms.js"></script>
+    <script src="services/userFormsVisibility.js"></script>
   </body>
 </html>

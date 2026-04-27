@@ -38,10 +38,11 @@
             <h2>Додати новий автомобіль</h2>
           </div>
           <div class="admin-card-body">
-            <form class="admin-form">
+            <form class="admin-form" id="admin-form">
               <div class="field">
                 <label for="car-name">Назва</label>
                 <input type="text" id="car-name" placeholder="911 Carrera GTS тощо..." />
+                <p class="field-error" id="car-name-error" hidden></p>
               </div>
               <div class="field">
                 <label for="car-model">Модель</label>
@@ -56,6 +57,7 @@
               <div class="field">
                 <label for="car-year">Рік моделі</label>
                 <input type="number" id="car-year" value="2026" />
+                <p class="field-error" id="car-year-error" hidden></p>
               </div>
               <div class="field">
                 <label for="car-type">Кузов</label>
@@ -85,34 +87,44 @@
               <div class="field">
                 <label for="car-power">Потужність (к.с.)</label>
                 <input type="number" id="car-power" placeholder="0" />
+                <p class="field-error" id="car-power-error" hidden></p>
               </div>
               <div class="field">
                 <label for="car-acceleration">Прискорення (0-100 км/ч)</label>
-                <input type="number" id="car-acceleration" placeholder="0" />
+                <input type="number" id="car-acceleration" placeholder="0" step="0.1"/>
+                <p class="field-error" id="car-acceleration-error" hidden></p>
               </div>
               <div class="field">
-                <label for="car-max-speed">Максимальна швидкість (км/ч)</label>
+                <label for="car-max-speed">Максимальна швидкість</label>
                 <input type="number" id="car-max-speed" placeholder="0" />
+                <p class="field-error" id="car-max-speed-error" hidden></p>
               </div>
               <div class="field">
                 <label for="car-price">Ціна (грн)</label>
                 <input type="number" id="car-price" placeholder="0" />
+                <p class="field-error" id="car-price-error" hidden></p>
               </div>
-              <div class="field">
-                <label for="car-color">Колір</label>
-                <select id="car-color">
-                  <option>Black</option>
-                  <option>White</option>
-                  <option>Silver</option>
-                  <option>Red</option>
-                  <option>Blue</option>
-                  <option>Yellow</option>
-                  <option>Green</option>
-                </select>
+              <div class="field field-full">
+                <legend>Кольори</legend>
+                <div class="color-swatches">
+                  <?php
+                    $colors = ["black", "white", "silver", "red", "blue", "yellow", "green"];
+                    foreach ($colors as $color) {
+                      echo '
+                        <label title="' . ucfirst($color) . '">
+                          <input type="checkbox" id="car-color-' . $color . '" name="color" />
+                          <span class="swatch swatch-' . $color . '"></span>
+                        </label>
+                      ';
+                    }
+                  ?>
+                </div>
+                <p class="field-error" id="car-color-error" hidden></p>
               </div>
               <div class="field field-full">
                 <label for="car-image">Зображення</label>
                 <input type="url" id="car-image" placeholder="https://…" />
+                <p class="field-error" id="car-image-error" hidden></p>
               </div>
               <div class="admin-form-actions">
                 <button type="reset" class="btn btn-outline">Скинути</button>
@@ -123,5 +135,7 @@
         </section>        
       </main>
     </div>
+
+    <script src="services/addCarForm.js"></script>
   </body>
 </html>

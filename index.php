@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Porsche</title>
     <link rel="stylesheet" href="styles.css" />
-    <script src="services/carousel.js" defer></script>
   </head>
   <body>
     <!-- Header -->
@@ -15,14 +14,14 @@
         <nav>
           <ul class="nav">
             <li><a href="index.php" class="active">Головна</a></li>
-            <li><a href="catalogue.php">Моделі</a></li>
+            <li><a href="pages/catalogue.php">Моделі</a></li>
             <li><a href="index.php#about">Про нас</a></li>
-            <li><a href="admin-cars.php">Адмінська панель</a></li>
+            <li><a href="pages/admin-cars.php">Адмінська панель</a></li>
           </ul>
         </nav>
         <div class="header-actions">
-          <a href="auth.php" onclick="showLogin()">Вхід</a>
-          <a href="auth.php" onclick="showRegister()" class="btn btn-accent">Реєстрація</a>
+          <a href="pages/auth.php">Вхід</a>
+          <a href="pages/registration.php" class="btn btn-accent">Реєстрація</a>
         </div>
       </div>
     </header>
@@ -45,7 +44,7 @@
                     <h1 class="slide-title">' . $slide["title"] . '</h1>
                     <p class="slide-description">' . $slide["description"] . '</p>
                     <div class="slide-actions">
-                      <a href="catalogue.php" class="btn">' . $slide["action"] . '</a>
+                      <a href="pages/catalogue.php" class="btn">' . $slide["action"] . '</a>
                     </div>
                   </div>
                 </article>
@@ -123,11 +122,11 @@
           <div class="footer-col">
             <h4>Моделі</h4>
             <ul>
-              <li><a href="catalogue.php">911</a></li>
-              <li><a href="catalogue.php">Taycan</a></li>
-              <li><a href="catalogue.php">Cayenne</a></li>
-              <li><a href="catalogue.php">Macan</a></li>
-              <li><a href="catalogue.php">718</a></li>
+              <li><a href="pages/catalogue.php">911</a></li>
+              <li><a href="pages/catalogue.php">Taycan</a></li>
+              <li><a href="pages/catalogue.php">Cayenne</a></li>
+              <li><a href="pages/catalogue.php">Macan</a></li>
+              <li><a href="pages/catalogue.php">718</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -151,9 +150,9 @@
           <div class="footer-col">
             <h4>Акаунт</h4>
             <ul>
-              <li><a href="auth.php">Увійти</a></li>
-              <li><a href="auth.php#register">Зареєструватися</a></li>
-              <li><a href="admin-cars.php">Адміністрування</a></li>
+              <li><a href="pages/auth.php">Увійти</a></li>
+              <li><a href="pages/registration.php">Зареєструватися</a></li>
+              <li><a href="pages/admin-cars.php">Адміністрування</a></li>
               <li><a href="#">Контакти</a></li>
             </ul>
           </div>
@@ -169,6 +168,7 @@
       </div>
     </footer>
 
+    <script src="services/carousel.js"></script>
     <script src="services/userForms.js"></script>
   </body>
 </html>

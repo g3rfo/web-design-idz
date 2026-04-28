@@ -4,24 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Models — Porsche</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
     <!-- Header -->
     <header class="site-header">
       <div class="header-inner">
-        <a href="index.php" class="logo">PORSCHE</a>
+        <a href="../index.php" class="logo">PORSCHE</a>
         <nav>
           <ul class="nav">
-            <li><a href="index.php">Головна</a></li>
-            <li><a href="catalogue.php" class="active">Моделі</a></li>
-            <li><a href="index.php#about">Про нас</a></li>
-            <li><a href="admin-cars.php">Адмінська панель</a></li>
+            <li><a href="../index.php">Головна</a></li>
+            <li><a href="../pages/catalogue.php" class="active">Моделі</a></li>
+            <li><a href="../index.php#about">Про нас</a></li>
+            <li><a href="../pages/admin-cars.php">Адмінська панель</a></li>
           </ul>
         </nav>
         <div class="header-actions">
-          <a href="auth.php" onclick="showLogin()">Вхід</a>
-          <a href="auth.php" onclick="showRegister()" class="btn btn-accent">Реєстрація</a>
+          <a href="../pages/auth.php">Вхід</a>
+          <a href="../pages/registration.php" class="btn btn-accent">Реєстрація</a>
         </div>
       </div>
     </header>
@@ -149,7 +149,7 @@
             <?php
               $minPrice = 0;
               $maxPrice = 0;
-              $cars = json_decode(file_get_contents("mock/carsCatalogue.json"), true);
+              $cars = json_decode(file_get_contents("../mock/carsCatalogue.json"), true);
               foreach ($cars as $car) {
                 if ($car["price"] > $maxPrice) {
                   $maxPrice = $car["price"];
@@ -231,14 +231,12 @@
         <div class="footer-bottom">
           <span>© 2026 Dr. Ing. h.c. F. Porsche AG</span>
           <ul class="footer-bottom-links">
-            <li><a href="/">Головна</a></li>
-            <li><a href="auth.php">Увійти</a></li>
-            <li><a href="admin-cars.php">Адмін</a></li>
+            <li><a href="../index.php">Головна</a></li>
+            <li><a href="../pages/auth.php">Увійти</a></li>
+            <li><a href="../pages/admin-cars.php">Адмін</a></li>
           </ul>
         </div>
       </div>
     </footer>
-
-    <script src="services/userFormsVisibility.js"></script>
   </body>
 </html>

@@ -3,33 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Увійти — Porsche</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Реєстрація — Porsche</title>
+    <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
     <!-- Header -->
     <header class="site-header">
       <div class="header-inner">
-        <a href="index.php" class="logo">PORSCHE</a>
+        <a href="../index.php" class="logo">PORSCHE</a>
         <nav>
           <ul class="nav">
-            <li><a href="index.php">Головна</a></li>
-            <li><a href="catalogue.php">Моделі</a></li>
-            <li><a href="index.php#about">Про нас</a></li>
-            <li><a href="admin-cars.php">Адмінська панель</a></li>
+            <li><a href="../index.php">Головна</a></li>
+            <li><a href="../pages/catalogue.php">Моделі</a></li>
+            <li><a href="../index.php#about">Про нас</a></li>
+            <li><a href="../pages/admin-cars.php">Адмінська панель</a></li>
           </ul>
         </nav>
         <div class="header-actions">
-          <a onclick="showLogin()">Вхід</a>
-          <a onclick="showRegister()" class="btn btn-accent">Реєстрація</a>
+          <a href="../pages/auth.php">Вхід</a>
+          <a href="" class="btn btn-accent">Реєстрація</a>
         </div>
       </div>
     </header>
 
+    <!-- Content -->
     <section class="auth-wrap">
       <div
         class="auth-visual"
-        style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80')"
+        style="background-image: url('https://porsche.ua/storage/local/cms-blocks/promo-block/image/911promo3-1.jpg')"
       >
         <div class="auth-visual-content">
           <h2>Ласкаво просимо до Porsche.</h2>
@@ -42,53 +43,14 @@
 
       <div class="auth-form-side">
         <div class="auth-card">
-          <span id="login"></span>
-          <span id="register"></span>
-
           <div class="auth-tabs">
-            <a class="auth-tab tab-login" onclick="showLogin()">Вхід</a>
-            <a class="auth-tab tab-register" onclick="showRegister()">Реєстрація</a>
+            <a href="../pages/auth.php" class="auth-tab tab-login">Вхід</a>
+            <a href="" class="auth-tab tab-register">Реєстрація</a>
           </div>
 
           <div class="auth-form">
-            <!-- Sing in -->
-            <form id="form-login">
-              <h1>Увійдіть до облікового запису</h1>
-              <p class="auth-description">
-                Використовуйте свій обліковий запис для доступу до бронювань, конфігурацій та послуг.
-              </p>
-
-              <div class="field">
-                <label for="login-email">Пошта</label>
-                <input type="email" id="login-email" placeholder="you@example.com" />
-                <p class="field-error" id="login-email-error" hidden></p>
-              </div>
-
-              <div class="field">
-                <label for="login-password">Пароль</label>
-                <input type="password" id="login-password" placeholder="Введіть пароль" />
-                <p class="field-error" id="login-password-error" hidden></p>
-              </div>
-
-              <div class="auth-meta">
-                <label class="checkbox-row">
-                  <input type="checkbox" /> Запам'ятати мене
-                </label>
-                <a href="#">Забули пароль?</a>
-              </div>
-
-              <button type="submit" class="btn btn-full">Увійти</button>
-
-              <div class="divider">Або увійти з</div>
-
-              <div class="social-row">
-                <button type="button" class="social-btn">Google</button>
-                <button type="button" class="social-btn">Apple</button>
-              </div>
-            </form>
-
             <!-- Register -->
-            <form id="form-register" hidden>
+            <form id="form-register" action="../auth/register.php" method="POST">
               <h1>Створіть обліковий запис</h1>
               <p class="auth-description">
                 Отримуйте персоналізовані пропозиції, зберігайте конфігурації та бронюйте тест-драйви.
@@ -97,19 +59,19 @@
               <div class="field-row">
                 <div class="field">
                   <label for="reg-first-name">Ім'я</label>
-                  <input type="text" id="reg-first-name" placeholder="Ім'я" />
+                  <input type="text" name="first-name" id="reg-first-name" placeholder="Ім'я" autocomplete="name"/>
                   <p class="field-error" id="reg-first-name-error" hidden></p>
                 </div>
                 <div class="field">
                   <label for="reg-last-name">Прізвище</label>
-                  <input type="text" id="reg-last-name" placeholder="Прізвище" />
+                  <input type="text" name="last-name" id="reg-last-name" placeholder="Прізвище" autocomplete="family-name"/>
                   <p class="field-error" id="reg-last-name-error" hidden></p>
                 </div>
               </div>
 
               <div class="field">
                 <label for="reg-email">Пошта</label>
-                <input type="email" id="reg-email" placeholder="you@example.com" />
+                <input type="email" name="email" id="reg-email" placeholder="you@example.com" autocomplete="email"/>
                 <p class="field-error" id="reg-email-error" hidden></p>
               </div>
 
@@ -117,8 +79,10 @@
                 <label for="reg-password">Пароль</label>
                 <input
                   type="password"
+                  name="password"
                   id="reg-password"
                   placeholder="Введіть пароль"
+                  autocomplete="current-password"
                 />
                 <p class="field-error" id="reg-password-error" hidden></p>
               </div>
@@ -127,6 +91,7 @@
                 <label for="reg-password-confirm">Підтвердіть пароль</label>
                 <input
                   type="password"
+                  name="password-confirm"
                   id="reg-password-confirm"
                   placeholder="Підтвердіть пароль"
                 />
@@ -155,7 +120,6 @@
       </div>
     </section>
 
-    <script src="services/userForms.js"></script>
-    <script src="services/userFormsVisibility.js"></script>
+    <script src="../services/userForms.js"></script>
   </body>
 </html>

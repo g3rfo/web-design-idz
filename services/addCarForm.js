@@ -10,7 +10,7 @@ const carPower = document.getElementById("car-power");
 const carAcceleration = document.getElementById("car-acceleration");
 const carMaxSpeed = document.getElementById("car-max-speed");
 const carPrice = document.getElementById("car-price");
-const carColors = document.querySelectorAll("input[name='color']");
+const carColors = document.querySelectorAll("input[name='colors[]']");
 const carImage = document.getElementById("car-image");
 
 // Error elements
@@ -120,14 +120,12 @@ adminForm.addEventListener("input", (e) => {
 });
 
 adminForm.addEventListener("change", (e) => {
-  if (e.target.name === "color") {
+  if (e.target.name === "colors[]") {
     colorValidate();
   }
 });
 
 adminForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
   nameValidate();
   yearValidate();
   shouldBeGreaterThanZeroValidate(carPower, carPowerError);
@@ -147,28 +145,28 @@ adminForm.addEventListener("submit", (e) => {
     carColorError.textContent ||
     carImageError.textContent
   ) {
+    e.preventDefault();
     return;
   }
+});
 
-  const formData = {
-    model: carModel.value.trim(),
-    name: carName.value.trim(),
-    year: carYear.value.trim(),
-    type: carType.value.trim(),
-    seats: carSeats.value.trim(),
-    fuel: carFuel.value.trim(),
-    power: carPower.value.trim(),
-    acceleration: carAcceleration.value.trim(),
-    maxSpeed: carMaxSpeed.value.trim(),
-    price: carPrice.value.trim(),
-    colors: Array.from(carColors)
-      .filter((color) => color.checked)
-      .map((color) => color.id.split("-").pop()),
-    image: carImage.value.trim(),
-    isNew: carYear.value.trim() >= new Date().getFullYear(),
-    isElectric: carFuel.value.trim().toLowerCase() === "electric",
-  };
+// Errors clear on reset
+adminForm.addEventListener("reset", () => {
+  carNameError.textContent = "";
+  carYearError.textContent = "";
+  carPowerError.textContent = "";
+  carAccelerationError.textContent = "";
+  carMaxSpeedError.textContent = "";
+  carPriceError.textContent = "";
+  carColorError.textContent = "";
+  carImageError.textContent = "";
 
-  adminForm.reset();
-  console.log("ADD CAR DATA:", formData);
+  carNameError.hidden = true;
+  carYearError.hidden = true;
+  carPowerError.hidden = true;
+  carAccelerationError.hidden = true;
+  carMaxSpeedError.hidden = true;
+  carPriceError.hidden = true;
+  carColorError.hidden = true;
+  carImageError.hidden = true;
 });

@@ -88,25 +88,8 @@ const notEmptyValidate = (field, errorElement) => {
   errorElement.hidden = !errorElement.textContent;
 };
 
-// Reset functions
-const resetLoginForm = () => {
-  loginForm.reset();
-  loginEmailError.hidden = true;
-  loginPasswordError.hidden = true;
-};
-
-const resetRegisterForm = () => {
-  registerForm.reset();
-  regFirstNameError.hidden = true;
-  regLastNameError.hidden = true;
-  regEmailError.hidden = true;
-  regPasswordError.hidden = true;
-  regPasswordConfirmError.hidden = true;
-  regPolicyError.hidden = true;
-};
-
 // Login form validation
-loginForm.addEventListener("input", (e) => {
+loginForm?.addEventListener("input", (e) => {
   switch (e.target) {
     case loginEmail:
       emailValidate(loginEmail, loginEmailError);
@@ -119,28 +102,18 @@ loginForm.addEventListener("input", (e) => {
   }
 });
 
-loginForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
+loginForm?.addEventListener("submit", (e) => {
   emailValidate(loginEmail, loginEmailError);
   passwordValidate(loginPassword, loginPasswordError);
 
   if (loginEmailError.textContent || loginPasswordError.textContent) {
+    e.preventDefault();
     return;
   }
-
-  const formData = {
-    email: loginEmail.value.trim(),
-    password: loginPassword.value.trim(),
-    remember: loginForm.querySelector("input[type='checkbox']").checked,
-  };
-
-  resetLoginForm();
-  console.log("LOGIN DATA:", formData);
 });
 
 // Registration form validation
-registerForm.addEventListener("input", (e) => {
+registerForm?.addEventListener("input", (e) => {
   switch (e.target) {
     case regFirstName:
       notEmptyValidate(regFirstName, regFirstNameError);
@@ -166,9 +139,7 @@ registerForm.addEventListener("input", (e) => {
   }
 });
 
-registerForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
+registerForm?.addEventListener("submit", (e) => {
   notEmptyValidate(regFirstName, regFirstNameError);
   notEmptyValidate(regLastName, regLastNameError);
   emailValidate(regEmail, regEmailError);
@@ -184,17 +155,7 @@ registerForm.addEventListener("submit", (e) => {
     regPasswordConfirmError.textContent ||
     regPolicyError.textContent
   ) {
-    return;
+    e.preventDefault();
+    // return;
   }
-
-  const formData = {
-    firstName: regFirstName.value.trim(),
-    lastName: regLastName.value.trim(),
-    email: regEmail.value.trim(),
-    password: regPassword.value.trim(),
-    policyAgreed: regPolicy.checked,
-  };
-
-  resetRegisterForm();
-  console.log("REGISTER DATA:", formData);
 });

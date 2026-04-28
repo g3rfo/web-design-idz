@@ -108,7 +108,6 @@ loginForm?.addEventListener("submit", (e) => {
 
   if (loginEmailError.textContent || loginPasswordError.textContent) {
     e.preventDefault();
-    return;
   }
 });
 
@@ -156,6 +155,5 @@ registerForm?.addEventListener("submit", (e) => {
     regPolicyError.textContent
   ) {
     e.preventDefault();
-    // return;
   }
 });

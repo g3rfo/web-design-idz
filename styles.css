@@ -602,6 +602,7 @@ select {
   cursor: pointer;
 }
 
+.price-range-value,
 .price-display {
   display: flex;
   justify-content: space-between;
@@ -609,6 +610,7 @@ select {
   color: var(--color-muted);
   margin-top: 8px;
 }
+
 
 .filter-reset {
   display: inline-block;
@@ -663,6 +665,10 @@ select {
   transition: z-index 0s;
   cursor: pointer;
   display: block;
+}
+
+.hidden-car-card {
+  display: none;
 }
 
 .car-card:hover {
@@ -888,33 +894,6 @@ select {
 .auth-tab:hover {
   color: var(--color-fg);
 }
-
-/* :target switching for tabs
-#login:target ~ .auth-form #form-register,
-#register:target ~ .auth-form #form-login {
-  display: none;
-}
-
-#register:target ~ .auth-form #form-register,
-#login:target ~ .auth-form #form-login {
-  display: block;
-}
-
-#register:target ~ .auth-tabs .tab-register,
-#login:target ~ .auth-tabs .tab-login {
-  color: var(--color-fg);
-  border-bottom-color: var(--color-accent);
-}
-
-/* Default state: login active
-.auth-card:not(:has(:target)) .tab-login {
-  color: var(--color-fg);
-  border-bottom-color: var(--color-accent);
-}
-
-.auth-card:not(:has(:target)) #form-register {
-  display: none;
-} */
 
 /* Form */
 .auth-form h1 {

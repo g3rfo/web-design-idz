@@ -19,6 +19,23 @@
   {
     "id": 2,
     "model": "911",
+    "name": "911 Carrera Cabriolet",
+    "year": 2025,
+    "type": "Convertible",
+    "seats": 2,
+    "fuel": "Gasoline",
+    "power": 394,
+    "acceleration": 4.3,
+    "maxSpeed": 291,
+    "price": 8687530,
+    "colors": ["yellow", "white", "silver", "red"],
+    "image": "https://porsche.ua/storage/local/assetPreview/image/911-carrera-cabrio-side1.webp",
+    "isNew": false,
+    "isElectric": false
+  },
+  {
+    "id": 3,
+    "model": "911",
     "name": "911 GT3",
     "year": 2026,
     "type": "Coupe",
@@ -31,23 +48,6 @@
     "colors": ["white"],
     "image": "https://porsche.ua/storage/local/assetPreview/image/911-gt3-side1.webp",
     "isNew": true,
-    "isElectric": false
-  },
-  {
-    "id": 3,
-    "model": "911",
-    "name": "911 Carrera Cabriolet",
-    "year": 2025,
-    "type": "Cabriolet",
-    "seats": 2,
-    "fuel": "Gasoline",
-    "power": 394,
-    "acceleration": 4.3,
-    "maxSpeed": 291,
-    "price": 8687530,
-    "colors": ["yellow", "white", "silver", "red"],
-    "image": "https://porsche.ua/storage/local/assetPreview/image/911-carrera-cabrio-side1.webp",
-    "isNew": false,
     "isElectric": false
   },
   {

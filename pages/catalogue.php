@@ -43,6 +43,7 @@
           <div class="filter-group">
             <h3>Пошук</h3>
             <input
+              id="search-input"
               type="search"
               class="filter-search search-input"
               placeholder="Carrera, Taycan тощо..."
@@ -58,7 +59,7 @@
                   echo '
                     <li>
                       <label>
-                        <input type="checkbox" id="model-' . strtolower($model) . '" name="model" />
+                        <input type="checkbox" id="model-' . strtolower($model) . '" name="model[]" />
                         <span>' . $model . '</span>
                       </label>
                     </li>
@@ -78,7 +79,7 @@
                   echo '
                     <li>
                       <label>
-                        <input type="checkbox" id="type-' . strtolower($type) . '" name="type" />
+                        <input type="checkbox" id="type-' . strtolower($type) . '" name="type[]" />
                         <span>' . $typesToShow[array_search($type, $types)] . '</span>
                       </label>
                     </li>
@@ -97,7 +98,7 @@
                    echo '
                      <li>
                        <label>
-                         <input type="checkbox" id="places-' . $seats . '" name="places" />
+                         <input type="checkbox" id="seat-' . $seats . '" name="seats[]" />
                          <span>' . $seats . '</span>
                        </label>
                      </li>
@@ -117,7 +118,7 @@
                   echo '
                     <li>
                       <label>
-                        <input type="checkbox" id="fuel-' . strtolower($fuel) . '" name="fuel" />
+                        <input type="checkbox" id="fuel-' . strtolower($fuel) . '" name="fuel[]" />
                         <span>' . $fuelTypesToShow[array_search($fuel, $fuelTypes)] . '</span>
                       </label>
                     </li>
@@ -135,7 +136,7 @@
                 foreach ($colors as $color) {
                   echo '
                     <label title="' . ucfirst($color) . '">
-                      <input type="checkbox" id="color-' . $color . '" name="color" />
+                      <input type="checkbox" id="color-' . $color . '" name="color[]" />
                       <span class="swatch swatch-' . $color . '"></span>
                     </label>
                   ';
@@ -160,17 +161,22 @@
               }
 
               echo '
-                <input
-                  type="range"
-                  class="price-slider"
-                  min="' . $minPrice . '"
-                  max="' . $maxPrice . '"
-                  step="5000"
-                  value="' . $maxPrice . '"
-                />
-                <div class="price-display">
-                  <span>$' . number_format($minPrice) . '</span>
-                  <span>$' . number_format($maxPrice) . '</span>
+              <div class="price-range-value">
+                '. number_format($maxPrice) .'  грн
+              </div>
+              <input
+              id="price-range"
+              name="price"
+              type="range"
+              class="price-slider"
+              min="' . $minPrice . '"
+              max="' . $maxPrice . '"
+              step="5"
+              value="' . $maxPrice . '"
+              />
+              <div class="price-display">
+                  <span>' . number_format($minPrice) . '</span>
+                  <span>' . number_format($maxPrice) . '</span>
                 </div>
               ';
             ?>
@@ -186,11 +192,11 @@
           <?php
             echo '<span class="cars-count">Автомобілів: ' . count($cars) . '</span>';
           ?>
-          <select class="cars-sort" aria-label="Sort">
-            <option>Рекомендовані</option>
-            <option>Від дешевих до дорогих</option>
-            <option>Від дорогих до дешевих</option>
-            <option>Нові першими</option>
+          <select class="cars-sort" id="cars-sort">
+            <option value="default">Рекомендовані</option>
+            <option value="price-asc">Від дешевих до дорогих</option>
+            <option value="price-desc">Від дорогих до дешевих</option>
+            <option value="new">Нові першими</option>
           </select>
         </div>
 
@@ -198,7 +204,18 @@
           <?php
             foreach ($cars as $car) {
               echo '
-                <a href="#" class="car-card" id="car-' . $car["id"] . '">
+                <a href="#"
+                  id="car-' . $car["id"] . '"
+                  class="car-card"
+                  data-name="' . $car["name"] . '"
+                  data-model="' . $car["model"] . '"
+                  data-type="' . $car["type"] . '"
+                  data-seats="' . $car["seats"] . '"
+                  data-fuel="' . $car["fuel"] . '"
+                  data-colors="' . implode(",", $car["colors"]) . '"  
+                  data-price="' . $car["price"] . '"
+                  data-new="' . ($car["isNew"] ? "true" : "false") . '"
+                >
                   <div class="car-image" style="background-image: url(\'' . $car["image"] . '\')">
                     ' . ($car["isNew"] ? '<span class="car-badge">Новинка</span>' : '') . '
                     ' . ($car["isElectric"] ? '<span class="car-badge">Electric</span>' : '') . '
@@ -262,5 +279,7 @@
         </div>
       </div>
     </footer>
+
+    <script src="../services/filter.js"></script>
   </body>
 </html>

@@ -206,6 +206,30 @@
                   <div class="car-info">
                     <div class="car-type">' . ucfirst($car["type"]) . ' · ' . $car["model"] . '</div>
                     <h3 class="car-name">' . $car["name"] . '</h3>
+                    <div class="car-extras">
+                      <hr class="car-divider" />
+                      <div class="car-extra">
+                        <p class="car-extra-value">' . $car["power"] . ' к.с.</p>
+                        <p class="car-extra-label">Потужність</p>
+                      </div>
+                      <div class="car-extra">
+                        <p class="car-extra-value">' . $car["acceleration"] . ' с</p>
+                        <p class="car-extra-label">Прискорення 0-100 км/год</p>
+                      </div>
+                      <div class="car-extra">
+                        <p class="car-extra-value">' . $car["maxSpeed"] . ' км/год</p>
+                        <p class="car-extra-label">Максимальна швидкість</p>
+                      </div>
+                      <div class="car-extra">
+                        <p class="car-extra-value">' . $car["seats"] . '</p>
+                        <p class="car-extra-label">Кількість місць</p>
+                      </div>
+                      <div class="car-extra">
+                        <p class="car-extra-value">' . $fuelTypesToShow[array_search($fuel, $fuelTypes)] . '</p>
+                        <p class="car-extra-label">Тип палива</p>
+                      </div>
+                      <hr class="car-divider" />
+                    </div>
                     <div class="car-meta">
                       <div>
                         <span class="car-price-from">Від</span>

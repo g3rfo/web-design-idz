@@ -42,11 +42,6 @@
         <section class="admin-card" id="inventory">
           <div class="admin-card-header">
             <h2>Всі автомобілі</h2>
-            <input
-              type="search"
-              placeholder="Пошук..."
-              style="padding: 8px 12px; border: 1px solid var(--color-border); font-size: 13px; outline: none; min-width: 220px"
-            />
           </div>
           <table class="admin-table">
             <thead>
@@ -77,7 +72,7 @@
                       <td><span class="tag tag-published">Опубліковано</span></td>
                       <td>
                         <div class="row-actions">
-                          <a href="#">Редагувати</a>
+                          <a href="../pages/admin-update-car.php?car_id=' . (int)$car['car_id'] . '"">Редагувати</a>
                           <a href="../cars/delete-car.php?car_id=' . (int)$car['car_id'] . '" class="delete">Видалити</a>
                         </div>
                       </td>

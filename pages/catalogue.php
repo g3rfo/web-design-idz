@@ -212,10 +212,10 @@
                   data-fuel="' . $car["fuel"] . '"
                   data-colors="' . implode(",", $car["colors"]) . '"  
                   data-price="' . $car["price"] . '"
-                  data-new="' . ($car["release_year"] === date("Y") ? "true" : "false") . '"
+                  data-new="' . ($car["release_year"] === (int)date("Y") ? "true" : "false") . '"
                 >
                   <div class="car-image" style="background-image: url(\'' . $car["image_url"] . '\')">
-                    ' . ($car["release_year"] === date("Y") ? '<span class="car-badge">Новинка</span>' : '') . '
+                    ' . ($car["release_year"] === (int)date("Y") ? '<span class="car-badge">Новинка</span>' : '') . '
                     ' . ($car["fuel"] === "electric" ? '<span class="car-badge">Electric</span>' : '') . '
                   </div>
                   <div class="car-info">

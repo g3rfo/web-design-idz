@@ -78,7 +78,7 @@
                       <td>
                         <div class="row-actions">
                           <a href="#">Редагувати</a>
-                          <a href="#" class="delete">Видалити</a>
+                          <a href="../cars/delete-car.php?car_id=' . (int)$car['car_id'] . '" class="delete">Видалити</a>
                         </div>
                       </td>
                     </tr>

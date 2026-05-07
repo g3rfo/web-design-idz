@@ -17,8 +17,6 @@
   ];
 
   addCarToCatalogue($car);
-  if (isset($_POST["submit"])) {
-    header("Location: /web-design/idz/pages/admin-cars.php");
-    exit();
-  }
+  header("Location: /web-design/idz/pages/admin-cars.php");
+  exit();
 ?>

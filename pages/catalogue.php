@@ -1,3 +1,15 @@
+<?php
+  require_once __DIR__ ."/../apiServices/carCatalogueService.php";
+  $cars = getCarCatalogue();
+  $models = ["911", "Taycan", "Panamera", "Macan", "Cayenne"];
+  $types = ["coupe", "convertible", "sedan", "suv"];
+  $typesToShow = ["Купе", "Кабріолет", "Седан", "SUV"];
+  $seatsOptions = [2, 4];
+  $fuelTypes = ["gasoline", "hybrid", "electric"];
+  $fuelTypesToShow = ["Бензин", "Гібридний привід", "Електричний"];
+  $colors = ["blue", "red", "white", "yellow", "silver", "green", "black"];
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -54,7 +66,6 @@
             <h3>Модель</h3>
             <ul class="filter-list">
               <?php
-                $models = ["911", "Taycan", "Panamera", "Macan", "Cayenne"];
                 foreach ($models as $model) {
                   echo '
                     <li>
@@ -73,8 +84,6 @@
             <h3>Кузов</h3>
             <ul class="filter-list">
               <?php
-                $types = ["Coupe", "Convertible", "Sedan", "SUV", "Electric"];
-                $typesToShow = ["Купе", "Кабріолет", "Седан", "SUV", "Електричний"];
                 foreach ($types as $type) {
                   echo '
                     <li>
@@ -92,8 +101,7 @@
           <div class="filter-group">
             <h3>Кількість місць</h3>
             <ul class="filter-list">
-              <?php 
-                 $seatsOptions = [2, 4];
+              <?php
                  foreach ($seatsOptions as $seats) {
                    echo '
                      <li>
@@ -112,8 +120,6 @@
             <h3>Паливо</h3>
             <ul class="filter-list">
               <?php
-                $fuelTypes = ["Gasoline", "Hybrid", "Electric"];
-                $fuelTypesToShow = ["Бензин", "Гібридний привід", "Електричний"];
                 foreach ($fuelTypes as $fuel) {
                   echo '
                     <li>
@@ -132,7 +138,6 @@
             <h3>Колір</h3>
             <div class="color-swatches">
               <?php
-                $colors = ["black", "white", "silver", "red", "blue", "yellow", "green"];
                 foreach ($colors as $color) {
                   echo '
                     <label title="' . ucfirst($color) . '">
@@ -150,7 +155,6 @@
             <?php
               $minPrice = 0;
               $maxPrice = 0;
-              $cars = json_decode(file_get_contents("../mock/carsCatalogue.json"), true);
               foreach ($cars as $car) {
                 if ($car["price"] > $maxPrice) {
                   $maxPrice = $car["price"];
@@ -161,22 +165,22 @@
               }
 
               echo '
-              <div class="price-range-value">
-                '. number_format($maxPrice) .'  грн
-              </div>
-              <input
-              id="price-range"
-              name="price"
-              type="range"
-              class="price-slider"
-              min="' . $minPrice . '"
-              max="' . $maxPrice . '"
-              step="5"
-              value="' . $maxPrice . '"
-              />
-              <div class="price-display">
-                  <span>' . number_format($minPrice) . '</span>
-                  <span>' . number_format($maxPrice) . '</span>
+                <div class="price-range-value">
+                  '. number_format($maxPrice) .'  грн
+                </div>
+                <input
+                  id="price-range"
+                  name="price"
+                  type="range"
+                  class="price-slider"
+                  min="' . $minPrice . '"
+                  max="' . $maxPrice . '"
+                  step="5"
+                  value="' . $maxPrice . '"
+                />
+                <div class="price-display">
+                    <span>' . number_format($minPrice) . '</span>
+                    <span>' . number_format($maxPrice) . '</span>
                 </div>
               ';
             ?>
@@ -205,28 +209,28 @@
             foreach ($cars as $car) {
               echo '
                 <a href="#"
-                  id="car-' . $car["id"] . '"
+                  id="car-' . $car["car_id"] . '"
                   class="car-card"
-                  data-name="' . $car["name"] . '"
-                  data-model="' . $car["model"] . '"
-                  data-type="' . $car["type"] . '"
+                  data-name="' . $car["car_name"] . '"
+                  data-model="' . $car["model_name"] . '"
+                  data-type="' . $car["body_type"] . '"
                   data-seats="' . $car["seats"] . '"
                   data-fuel="' . $car["fuel"] . '"
                   data-colors="' . implode(",", $car["colors"]) . '"  
                   data-price="' . $car["price"] . '"
-                  data-new="' . ($car["isNew"] ? "true" : "false") . '"
+                  data-new="' . ($car["release_year"] === date("Y") ? "true" : "false") . '"
                 >
-                  <div class="car-image" style="background-image: url(\'' . $car["image"] . '\')">
-                    ' . ($car["isNew"] ? '<span class="car-badge">Новинка</span>' : '') . '
-                    ' . ($car["isElectric"] ? '<span class="car-badge">Electric</span>' : '') . '
+                  <div class="car-image" style="background-image: url(\'' . $car["image_url"] . '\')">
+                    ' . ($car["release_year"] === date("Y") ? '<span class="car-badge">Новинка</span>' : '') . '
+                    ' . ($car["fuel"] === "electric" ? '<span class="car-badge">Electric</span>' : '') . '
                   </div>
                   <div class="car-info">
-                    <div class="car-type">' . ucfirst($car["type"]) . ' · ' . $car["model"] . '</div>
-                    <h3 class="car-name">' . $car["name"] . '</h3>
+                    <div class="car-type">' . ucfirst($car["body_type"]) . ' · ' . $car["model_name"] . '</div>
+                    <h3 class="car-name">' . $car["car_name"] . '</h3>
                     <div class="car-extras">
                       <hr class="car-divider" />
                       <div class="car-extra">
-                        <p class="car-extra-value">' . $car["power"] . ' к.с.</p>
+                        <p class="car-extra-value">' . $car["engine_power"] . ' к.с.</p>
                         <p class="car-extra-label">Потужність</p>
                       </div>
                       <div class="car-extra">
@@ -234,7 +238,7 @@
                         <p class="car-extra-label">Прискорення 0-100 км/год</p>
                       </div>
                       <div class="car-extra">
-                        <p class="car-extra-value">' . $car["maxSpeed"] . ' км/год</p>
+                        <p class="car-extra-value">' . $car["max_speed"] . ' км/год</p>
                         <p class="car-extra-label">Максимальна швидкість</p>
                       </div>
                       <div class="car-extra">
@@ -242,7 +246,7 @@
                         <p class="car-extra-label">Кількість місць</p>
                       </div>
                       <div class="car-extra">
-                        <p class="car-extra-value">' . $fuelTypesToShow[array_search($fuel, $fuelTypes)] . '</p>
+                        <p class="car-extra-value">' . $fuelTypesToShow[array_search($car["fuel"], $fuelTypes)] . '</p>
                         <p class="car-extra-label">Тип палива</p>
                       </div>
                       <hr class="car-divider" />

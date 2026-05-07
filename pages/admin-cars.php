@@ -1,3 +1,8 @@
+<?php
+  require_once __DIR__ ."/../apiServices/carCatalogueService.php";
+  $cars = getCarCatalogue();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -57,16 +62,15 @@
             </thead>
             <tbody>
               <?php
-                $cars = json_decode(file_get_contents("../mock/carsCatalogue.json"), true);
                 foreach ($cars as $car) {
                   echo '
                     <tr>
                       <td>
-                        <div class="car-thumb" style="background-image: url(\'' . $car["image"] . '\')"></div>
+                        <div class="car-thumb" style="background-image: url(\'' . $car["image_url"] . '\')"></div>
                       </td>
-                      <td><strong>' . $car["name"] . '</strong></td>
-                      <td>' . $car["model"] . '</td>
-                      <td>' . $car["type"] . '</td>
+                      <td><strong>' . $car["car_name"] . '</strong></td>
+                      <td>' . $car["model_name"] . '</td>
+                      <td>' . $car["body_type"] . '</td>
                       <td>' . implode(', ', $car["colors"]) . '</td>
                       <td>' . number_format($car["price"]) . ' грн</td>
                       <td><span class="tag tag-published">Опубліковано</span></td>

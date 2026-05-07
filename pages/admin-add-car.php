@@ -1,3 +1,7 @@
+<?php
+  require_once __DIR__ ."/../config/constants.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -47,11 +51,11 @@
               <div class="field">
                 <label for="car-model">Модель</label>
                 <select id="car-model" name="car-model">
-                  <option>911</option>
-                  <option>Taycan</option>
-                  <option>Panamera</option>
-                  <option>Macan</option>
-                  <option>Cayenne</option>
+                  <?php 
+                    foreach (MODELS as $model) {
+                      echo '<option>' . $model . '</option>';
+                    }
+                  ?>
                 </select>
               </div>
               <div class="field">
@@ -62,26 +66,31 @@
               <div class="field">
                 <label for="car-type">Кузов</label>
                 <select id="car-type" name="car-type">
-                  <option>Coupe</option>
-                  <option>Convertible</option>
-                  <option>Sedan</option>
-                  <option>SUV</option>
-                  <option>Electric</option>
+                  <?php 
+                    foreach (BODY_TYPES as $index => $bodyType) {
+                      echo '<option value="' . $bodyType . '">' . BODY_TYPES_TO_SHOW[$index] . '</option>';
+                    }
+                  ?>
                 </select>
               </div>
               <div class="field">
                 <label for="car-seats">Кількість місць</label>
                 <select id="car-seats" name="car-seats">
-                  <option>2</option>
-                  <option>4</option>
+                  <?php 
+                    foreach (SEATS_OPTIONS as $seats) {
+                      echo '<option>' . $seats . '</option>';
+                    }
+                  ?>
                 </select>
               </div>
               <div class="field">
                 <label for="car-fuel">Паливо</label>
                 <select id="car-fuel" name="car-fuel">
-                  <option>Gasoline</option>
-                  <option>Electric</option>
-                  <option>Hybrid</option>
+                  <?php 
+                    foreach (FUEL_TYPES as $index => $fuel) {
+                      echo '<option value="' . $fuel . '">' . FUEL_TYPES_TO_SHOW[$index] . '</option>';
+                    }
+                  ?>
                 </select>
               </div>
               <div class="field">
@@ -108,8 +117,7 @@
                 <legend>Кольори</legend>
                 <div class="color-swatches">
                   <?php
-                    $colors = ["black", "white", "silver", "red", "blue", "yellow", "green"];
-                    foreach ($colors as $color) {
+                    foreach (COLORS as $color) {
                       echo '
                         <label title="' . ucfirst($color) . '">
                           <input type="checkbox" id="car-color-' . $color . '" name="colors[]" value="' . $color . '"/>

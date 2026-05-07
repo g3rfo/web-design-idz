@@ -1,5 +1,6 @@
 <?php
   require_once __DIR__ ."/../apiServices/carCatalogueService.php";
+  require_once __DIR__ ."/../config/constants.php";
   $cars = getCarCatalogue();
 ?>
 
@@ -70,7 +71,7 @@
                       </td>
                       <td><strong>' . $car["car_name"] . '</strong></td>
                       <td>' . $car["model_name"] . '</td>
-                      <td>' . $car["body_type"] . '</td>
+                      <td>' . BODY_TYPES_TO_SHOW[array_search($car["body_type"], BODY_TYPES)] . '</td>
                       <td>' . implode(', ', $car["colors"]) . '</td>
                       <td>' . number_format($car["price"]) . ' грн</td>
                       <td><span class="tag tag-published">Опубліковано</span></td>

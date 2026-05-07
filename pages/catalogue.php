@@ -1,13 +1,7 @@
 <?php
   require_once __DIR__ ."/../apiServices/carCatalogueService.php";
+  require_once __DIR__ ."/../config/constants.php";
   $cars = getCarCatalogue();
-  $models = ["911", "Taycan", "Panamera", "Macan", "Cayenne"];
-  $types = ["coupe", "convertible", "sedan", "suv"];
-  $typesToShow = ["Купе", "Кабріолет", "Седан", "SUV"];
-  $seatsOptions = [2, 4];
-  $fuelTypes = ["gasoline", "hybrid", "electric"];
-  $fuelTypesToShow = ["Бензин", "Гібридний привід", "Електричний"];
-  $colors = ["blue", "red", "white", "yellow", "silver", "green", "black"];
 ?>
 
 <!DOCTYPE html>
@@ -66,7 +60,7 @@
             <h3>Модель</h3>
             <ul class="filter-list">
               <?php
-                foreach ($models as $model) {
+                foreach (MODELS as $model) {
                   echo '
                     <li>
                       <label>
@@ -84,12 +78,12 @@
             <h3>Кузов</h3>
             <ul class="filter-list">
               <?php
-                foreach ($types as $type) {
+                foreach (BODY_TYPES as $type) {
                   echo '
                     <li>
                       <label>
                         <input type="checkbox" id="type-' . strtolower($type) . '" name="type[]" />
-                        <span>' . $typesToShow[array_search($type, $types)] . '</span>
+                        <span>' . BODY_TYPES_TO_SHOW[array_search($type, BODY_TYPES)] . '</span>
                       </label>
                     </li>
                   ';
@@ -102,7 +96,7 @@
             <h3>Кількість місць</h3>
             <ul class="filter-list">
               <?php
-                 foreach ($seatsOptions as $seats) {
+                 foreach (SEATS_OPTIONS as $seats) {
                    echo '
                      <li>
                        <label>
@@ -120,12 +114,12 @@
             <h3>Паливо</h3>
             <ul class="filter-list">
               <?php
-                foreach ($fuelTypes as $fuel) {
+                foreach (FUEL_TYPES as $fuel) {
                   echo '
                     <li>
                       <label>
                         <input type="checkbox" id="fuel-' . strtolower($fuel) . '" name="fuel[]" />
-                        <span>' . $fuelTypesToShow[array_search($fuel, $fuelTypes)] . '</span>
+                        <span>' . FUEL_TYPES_TO_SHOW[array_search($fuel, FUEL_TYPES)] . '</span>
                       </label>
                     </li>
                   ';
@@ -138,7 +132,7 @@
             <h3>Колір</h3>
             <div class="color-swatches">
               <?php
-                foreach ($colors as $color) {
+                foreach (COLORS as $color) {
                   echo '
                     <label title="' . ucfirst($color) . '">
                       <input type="checkbox" id="color-' . $color . '" name="color[]" />
@@ -246,7 +240,7 @@
                         <p class="car-extra-label">Кількість місць</p>
                       </div>
                       <div class="car-extra">
-                        <p class="car-extra-value">' . $fuelTypesToShow[array_search($car["fuel"], $fuelTypes)] . '</p>
+                        <p class="car-extra-value">' . FUEL_TYPES_TO_SHOW[array_search($car["fuel"], FUEL_TYPES)] . '</p>
                         <p class="car-extra-label">Тип палива</p>
                       </div>
                       <hr class="car-divider" />

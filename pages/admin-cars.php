@@ -1,21 +1,11 @@
 <?php
-  session_start();
-  $timeout = 300;
+  require_once __DIR__ ."/../apiServices/sessionService.php";
 
-  if (
-    isset($_SESSION['last_activity']) &&
-    (time() - $_SESSION['last_activity']) > $timeout
-  ) {
-    session_unset();
-    session_destroy();
+  $auth = checkUserAuth("auth.php");
+  $is_loged_in = $auth['is_logged_in'] ?? false;
+  $is_admin = $auth['is_admin'] ?? false;
 
-    header("Location: auth.php");
-    exit;
-  }
-  
-  $_SESSION['last_activity'] = time();
-
-  if (!isset($_SESSION["user"]) || $_SESSION["user"]["extended_access"] !== true) {
+  if (!$is_admin) {
     header("Location: auth.php");
     exit();
   }

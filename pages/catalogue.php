@@ -1,31 +1,14 @@
 <?php
-  session_start();
-  $timeout = 300;
+  require_once __DIR__ . ("/../apiServices/sessionService.php");
 
-  if (
-    isset($_SESSION['last_activity']) &&
-    (time() - $_SESSION['last_activity']) > $timeout
-  ) {
-    session_unset();
-    session_destroy();
-
-    header("Location: auth.php");
-    exit;
-  }
+  $auth = checkUserAuth("auth.php");
+  $is_loged_in = $auth['is_logged_in'] ?? false;
+  $is_admin = $auth['is_admin'] ?? false;
   
-  $_SESSION['last_activity'] = time();
-
-  if (!isset($_SESSION["user"])) {
-    header("Location: auth.php");
-    exit();
-  }
-
   require_once __DIR__ ."/../apiServices/carCatalogueService.php";
   require_once __DIR__ ."/../config/constants.php";
 
   $cars = getCarCatalogue();
-  $is_loged_in = isset($_SESSION["user"]);
-  $is_admin = $is_loged_in && $_SESSION["user"]["extended_access"] === true;
 ?>
 
 <!DOCTYPE html>
@@ -53,7 +36,7 @@
         </nav>
         <div class="header-actions">
           <?php if ($is_loged_in): ?>
-            <a href="../pages/logout.php" class="btn btn-accent">Вийти</a>
+            <a href="../auth/logout.php" class="btn btn-accent">Вийти</a>
           <?php else: ?>
             <a href="../pages/auth.php">Вхід</a>
             <a href="../pages/registration.php" class="btn btn-accent">Реєстрація</a>

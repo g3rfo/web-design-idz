@@ -1,21 +1,8 @@
 <?php
-  session_start();
-  $timeout = 300;
-
-  if (
-    isset($_SESSION['last_activity']) &&
-    (time() - $_SESSION['last_activity']) > $timeout
-  ) {
-    session_unset();
-    session_destroy();
-
-    header("Location: index.php");
-    exit;
-  }
-  
-  $_SESSION['last_activity'] = time();
-  $is_loged_in = isset($_SESSION["user"]);
-  $is_admin = $is_loged_in && $_SESSION["user"]["extended_access"] === true;
+  require_once __DIR__ . ("/apiServices/sessionService.php");
+  $auth = checkUserAuth();
+  $is_loged_in = $auth['is_logged_in'] ?? false;
+  $is_admin = $auth['is_admin'] ?? false;
 ?>
 
 <!DOCTYPE html>
@@ -43,7 +30,7 @@
         </nav>
         <div class="header-actions">
           <?php if ($is_loged_in): ?>
-            <a href="pages/logout.php" class="btn btn-accent">Вийти</a>
+            <a href="auth/logout.php" class="btn btn-accent">Вийти</a>
           <?php else: ?>
             <a href="pages/auth.php">Вхід</a>
             <a href="pages/registration.php" class="btn btn-accent">Реєстрація</a>

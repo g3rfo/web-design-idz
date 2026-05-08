@@ -1,4 +1,25 @@
 <?php
+  session_start();
+  $timeout = 300;
+
+  if (
+    isset($_SESSION['last_activity']) &&
+    (time() - $_SESSION['last_activity']) > $timeout
+  ) {
+    session_unset();
+    session_destroy();
+
+    header("Location: auth.php");
+    exit;
+  }
+  
+  $_SESSION['last_activity'] = time();
+
+  if (!isset($_SESSION["user"]) || $_SESSION["user"]["extended_access"] !== true) {
+    header("Location: auth.php");
+    exit();
+  }
+
   require_once __DIR__ ."/../config/constants.php";
   require_once __DIR__ ."/../apiServices/carCatalogueService.php";
 

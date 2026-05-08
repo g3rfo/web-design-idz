@@ -1,3 +1,7 @@
+<?php
+  session_start();
+  $is_admin = isset($_SESSION["user"]) && $_SESSION["user"]["extended_access"] === true;
+?>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -16,7 +20,9 @@
             <li><a href="../index.php">Головна</a></li>
             <li><a href="../pages/catalogue.php">Моделі</a></li>
             <li><a href="../index.php#about">Про нас</a></li>
-            <li><a href="../pages/admin-cars.php">Адмінська панель</a></li>
+            <?php if ($is_admin): ?>
+              <li><a href="../pages/admin-cars.php">Адмінська панель</a></li>
+            <?php endif; ?>
           </ul>
         </nav>
         <div class="header-actions">

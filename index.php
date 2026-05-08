@@ -1,3 +1,23 @@
+<?php
+  session_start();
+  $timeout = 300;
+
+  if (
+    isset($_SESSION['last_activity']) &&
+    (time() - $_SESSION['last_activity']) > $timeout
+  ) {
+    session_unset();
+    session_destroy();
+
+    header("Location: index.php");
+    exit;
+  }
+  
+  $_SESSION['last_activity'] = time();
+  $is_loged_in = isset($_SESSION["user"]);
+  $is_admin = $is_loged_in && $_SESSION["user"]["extended_access"] === true;
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -16,12 +36,18 @@
             <li><a href="index.php" class="active">Головна</a></li>
             <li><a href="pages/catalogue.php">Моделі</a></li>
             <li><a href="index.php#about">Про нас</a></li>
-            <li><a href="pages/admin-cars.php">Адмінська панель</a></li>
+            <?php if ($is_admin): ?>
+              <li><a href="pages/admin-cars.php">Адмінська панель</a></li>
+            <?php endif; ?>
           </ul>
         </nav>
         <div class="header-actions">
-          <a href="pages/auth.php">Вхід</a>
-          <a href="pages/registration.php" class="btn btn-accent">Реєстрація</a>
+          <?php if ($is_loged_in): ?>
+            <a href="pages/logout.php" class="btn btn-accent">Вийти</a>
+          <?php else: ?>
+            <a href="pages/auth.php">Вхід</a>
+            <a href="pages/registration.php" class="btn btn-accent">Реєстрація</a>
+          <?php endif; ?>
         </div>
       </div>
     </header>

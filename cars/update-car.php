@@ -1,5 +1,5 @@
 <?php
-  require_once __DIR__ ."/../apiServices/updateCarInCatalogueService.php";
+  require_once __DIR__ . "/../apiServices/updateCarInCatalogueService.php";
   $carId = filter_input(INPUT_GET, 'car_id', FILTER_VALIDATE_INT);
 
   $car = [

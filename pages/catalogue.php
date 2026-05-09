@@ -1,12 +1,12 @@
 <?php
-  require_once __DIR__ . ("/../apiServices/sessionService.php");
+  require_once __DIR__ . "/../apiServices/sessionService.php";
 
   $auth = checkUserAuth("auth.php");
   $is_loged_in = $auth['is_logged_in'] ?? false;
   $is_admin = $auth['is_admin'] ?? false;
   
-  require_once __DIR__ ."/../apiServices/carCatalogueService.php";
-  require_once __DIR__ ."/../config/constants.php";
+  require_once __DIR__ . "/../apiServices/carCatalogueService.php";
+  require_once __DIR__ . "/../config/constants.php";
 
   $cars = getCarCatalogue();
 ?>

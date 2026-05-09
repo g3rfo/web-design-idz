@@ -1,6 +1,6 @@
 <?php
-  $timeout = 300; // 5 minutes
-  require_once __DIR__ . ("/../config/db.php");
+  $timeout = 30 * 24 * 60 * 60; // 30 days
+  require_once __DIR__ . "/../config/db.php";
 
   function checkUserAuth($pathToRedirect = "index.php") {
     global $pdo;

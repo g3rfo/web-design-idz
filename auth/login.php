@@ -1,7 +1,7 @@
 <?php
   session_start();
-  require_once __DIR__ . ("/../apiServices/loginUserService.php");
-  require_once __DIR__ . ("/../apiServices/sessionService.php");
+  require_once __DIR__ . "/../apiServices/loginUserService.php";
+  require_once __DIR__ . "/../apiServices/sessionService.php";
 
   $user = [
     "email" => $_POST["email"] ?? "",

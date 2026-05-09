@@ -1,5 +1,5 @@
 <?php
-  require_once __DIR__ ."/../apiServices/sessionService.php";
+  require_once __DIR__ . "/../apiServices/sessionService.php";
 
   $auth = checkUserAuth("auth.php");
   $is_loged_in = $auth['is_logged_in'] ?? false;

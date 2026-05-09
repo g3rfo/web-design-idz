@@ -1,5 +1,5 @@
 <?php
-  require_once __DIR__ ."/../apiServices/sessionService.php";
+  require_once __DIR__ . "/../apiServices/sessionService.php";
 
   $auth = checkUserAuth("auth.php");
   $is_loged_in = $auth['is_logged_in'] ?? false;
@@ -10,8 +10,8 @@
     exit();
   }
 
-  require_once __DIR__ ."/../config/constants.php";
-  require_once __DIR__ ."/../apiServices/carCatalogueService.php";
+  require_once __DIR__ . "/../config/constants.php";
+  require_once __DIR__ . "/../apiServices/carCatalogueService.php";
 
   $carId = filter_input(INPUT_GET, 'car_id', FILTER_VALIDATE_INT);
   $car = getCarById($carId);
@@ -156,7 +156,7 @@
               </div>
               <div class="admin-form-actions">
                 <button type="reset" class="btn btn-outline">Скинути</button>
-                <button type="submit" class="btn btn-accent">Додати автомобіль</button>
+                <button type="submit" class="btn btn-accent">Оновити дані</button>
               </div>
             </form>
           </div>

@@ -2,7 +2,7 @@
   require_once __DIR__ . "/../apiServices/sessionService.php";
 
   $auth = checkUserAuth("auth.php");
-  $is_loged_in = $auth['is_logged_in'] ?? false;
+  $is_logged_in = $auth['is_logged_in'] ?? false;
   $is_admin = $auth['is_admin'] ?? false;
 
   if (!$is_admin) {

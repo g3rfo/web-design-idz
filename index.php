@@ -1,7 +1,7 @@
 <?php
   require_once __DIR__ . "/apiServices/sessionService.php";
   $auth = checkUserAuth();
-  $is_loged_in = $auth['is_logged_in'] ?? false;
+  $is_logged_in = $auth['is_logged_in'] ?? false;
   $is_admin = $auth['is_admin'] ?? false;
 ?>
 
@@ -29,7 +29,7 @@
           </ul>
         </nav>
         <div class="header-actions">
-          <?php if ($is_loged_in): ?>
+          <?php if ($is_logged_in): ?>
             <a href="auth/logout.php" class="btn btn-accent">Вийти</a>
           <?php else: ?>
             <a href="pages/auth.php">Вхід</a>
@@ -44,7 +44,7 @@
       <div class="carousel-track">
         <div class="carousel-slides">
           <?php
-            $slidesData = json_decode(file_get_contents("mock/carsCarousel.json"), true);
+            $slidesData = json_decode(file_get_contents("carsCarousel.json"), true);
             foreach ($slidesData as $slide) {
               echo '
                 <article
